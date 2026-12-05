@@ -60,7 +60,7 @@ export default function ShowcaseRow({ item, index }) {
         aria-hidden="true"
         tabIndex={-1}
         className={`relative block overflow-hidden rounded-[2rem] lg:col-span-7 ${
-          item.mockup ? "bg-gradient-to-br from-navy to-navy-700" : "bg-mist"
+          item.mockup ? "bg-gradient-to-br from-navy to-navy-700" : "bg-mist ring-1 ring-navy/10"
         } ${reversed ? "lg:order-2" : ""}`}
       >
         {item.mockup ? (

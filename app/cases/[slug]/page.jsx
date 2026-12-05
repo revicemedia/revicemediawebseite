@@ -57,7 +57,7 @@ export default function CaseDetail({ params }) {
       {/* Titelbild */}
       <section className="bg-white pt-12 sm:pt-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <Reveal className="overflow-hidden rounded-[2rem] bg-mist">
+          <Reveal className="overflow-hidden rounded-[2rem] bg-mist ring-1 ring-navy/10">
             <img src={item.cover} alt="" className="max-h-[75vh] w-full object-cover" />
           </Reveal>
         </div>

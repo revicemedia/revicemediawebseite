@@ -54,24 +54,21 @@ export function galleryFrom(folder, count, ext = "jpg") {
 const allCases = [
   {
     slug: "2die4-sports",
-    hidden: true, // vorerst ausgeblendet
     title: "Onlineshop für Paintball & Airsoft",
     client: "2DIE4 Sports, Westerburg",
     categories: ["web"],
     featured: true,
-    cover: "/cases/2die4-sports/01.jpg",
+    cover: "/cases/2die4-sports/cover.jpg",
     excerpt:
-      "Shopify-Shop mit individuellen Erweiterungen für den Paintball- und Airsoft-Spezialisten aus dem Westerwald.",
+      "Individueller Onlineshop mit eigenem Look und eigenen Funktionen für den Paintball- und Airsoft-Spezialisten aus Westerburg.",
     description: [
-      "2DIE4 Sports ist Spezialist für Paintball (Tournament & MagFed) und Airsoft – mit einem Ladenlokal in Westerburg und einem neuen Onlineshop für Kunden in ganz Deutschland.",
-      "Für den Shop haben wir das Shopify-Theme „Enterprise“ umfassend angepasst und um eigene Sections erweitert: einen filterbaren Event-Kalender für Spieltage und BigGames, eingebundene Google-Bewertungen, einen Hinweis auf versandkostenfreie Bestellungen, einen Einsteiger-Guide sowie eine Altersverifikation für den Airsoft-Bereich.",
-      "Das Ergebnis ist ein Shop, der sich wie die Szene anfühlt: laut, schnell und übersichtlich – vom ersten Markierer bis zum kompletten Team-Setup.",
+      "2DIE4 Sports ist Spezialist für Paintball (Tournament & MagFed) und Airsoft – mit einem Ladenlokal in Westerburg und einem Onlineshop, über den die Kunden rund um die Uhr bestellen können.",
+      "Den Shop haben wir individuell für 2DIE4 entwickelt: mit eigenem Look in Schwarz und Rot, kräftiger Typografie und Funktionen, die genau zur Szene passen. Dazu gehören eigene Produkt-Slider für Neuheiten und Sparpakete, ein „Shop the Look“, bei dem man Ausrüstung direkt im Spielfeld-Foto anklicken und kaufen kann, ein filterbarer Event-Kalender für Spieltage und BigGames sowie eingebundene Google-Bewertungen.",
+      "Das Ergebnis ist ein Shop, der sich wie die Szene anfühlt: laut, schnell und übersichtlich – am Rechner genauso wie am Smartphone.",
     ],
-    services: ["Shopify-Shop", "Theme-Entwicklung", "Webdesign", "Shop-Setup"],
-    link: "https://2die4-sports.myshopify.com/",
+    services: ["Shop-Entwicklung", "Webdesign", "Individuelle Funktionen", "Shopify"],
+    link: "https://www.2die4-sports.com/",
     linkLabel: "Shop ansehen",
-    // Darstellung als Browser + Smartphone in der Showcase-Ansicht
-    mockup: { url: "2die4-sports.myshopify.com", mobile: "/cases/2die4-sports/05.jpg" },
     instagram: "https://www.instagram.com/2die4sports/",
     gallery: [
       { src: "/cases/2die4-sports/01.jpg", alt: "Startseite des 2DIE4-Onlineshops" },
