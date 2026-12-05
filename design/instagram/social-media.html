@@ -1,0 +1,54 @@
+<!doctype html>
+<!--
+  Instagram-Post-Vorlage, Social Media (1080 × 1350 px, 4:5) – Revice Media
+  Export:
+  "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless=new --hide-scrollbars \
+    --allow-file-access-from-files --window-size=1080,1350 --screenshot=social-media.png social-media.html
+-->
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Instagram – Social Media</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  :root { --navy:#113042; --brand:#3790af; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  html, body { width:1080px; height:1350px; overflow:hidden; background:var(--navy); }
+  body { position:relative; font-family:Inter, system-ui, sans-serif; color:#fff; -webkit-font-smoothing:antialiased; }
+
+  /* Ein dezentes Licht + großes R angeschnitten – sonst nichts */
+  .glow { position:absolute; left:-300px; bottom:-300px; width:900px; height:900px; border-radius:50%; background:radial-gradient(closest-side, rgba(55,144,175,.38), transparent); }
+  .mark { position:absolute; right:-170px; top:-60px; width:760px; opacity:.06; filter:brightness(0) invert(1); }
+
+  .wrap { position:relative; height:100%; padding:96px; display:flex; flex-direction:column; }
+
+  .eyebrow { display:flex; align-items:center; gap:18px; font-size:22px; font-weight:600; letter-spacing:.2em; text-transform:uppercase; color:var(--brand); }
+  .eyebrow::before { content:""; width:44px; height:2px; background:var(--brand); }
+
+  h1 { margin-top:auto; font-family:Poppins, sans-serif; font-weight:600; font-size:112px; line-height:1.14; letter-spacing:-.005em; }
+  h1 span { color:var(--brand); }
+  .sub { margin-top:40px; max-width:820px; font-size:30px; line-height:1.5; color:rgba(255,255,255,.65); }
+
+  footer { margin-top:120px; padding-top:40px; border-top:1px solid rgba(255,255,255,.15); display:flex; align-items:center; justify-content:space-between; }
+  footer img { height:44px; filter:brightness(0) invert(1); }
+  footer p { font-size:24px; font-weight:500; color:rgba(255,255,255,.7); }
+</style>
+</head>
+<body>
+  <div class="glow"></div>
+  <img class="mark" src="../../public/logo-small.svg" alt="">
+
+  <div class="wrap">
+    <p class="eyebrow">Social Media</p>
+
+    <h1>Content, der<br><span>auffällt.</span></h1>
+    <p class="sub">Von der einzelnen Kampagne bis zur kompletten Betreuung deiner Kanäle.</p>
+
+    <footer>
+      <img src="../../public/logo.svg" alt="Revice Media">
+      <p>revice-media.com</p>
+    </footer>
+  </div>
+</body>
+</html>

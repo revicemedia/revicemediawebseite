@@ -19,6 +19,7 @@ export default function sitemap() {
     page("/cases", 0.8),
     ...cases.map((c) => page(`/cases/${c.slug}`, 0.6)),
     page("/wir-sind-revice", 0.6),
+    page("/blog/warum-ki-bilder-kunden-abschrecken", 0.5),
     page("/blog/warum-sind-webseiten-so-wichtig", 0.5),
     page("/impressum", 0.2),
   ];

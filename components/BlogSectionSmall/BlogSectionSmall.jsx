@@ -4,6 +4,17 @@ import Reveal from "@/components/Effects/Reveal";
 
 const posts = [
   {
+    id: 2,
+    title: "Warum KI-Bilder Kunden eher abschrecken – und was wir bieten",
+    href: "/blog/warum-ki-bilder-kunden-abschrecken",
+    description:
+      "KI-Bilder sind schnell gemacht, wirken aber oft austauschbar und unecht. Warum echte Fotos und Videos mehr Vertrauen schaffen – und wie wir dir dabei helfen …",
+    imageUrl: "/Fotografie/8.jpg",
+    category: "Fotografie",
+    date: "5. Dezember 2026",
+    datetime: "2026-12-05",
+  },
+  {
     id: 1,
     title: "Warum ist eine Webseite auch heute noch so wichtig?",
     href: "/blog/warum-sind-webseiten-so-wichtig",

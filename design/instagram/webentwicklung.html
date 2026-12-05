@@ -1,0 +1,98 @@
+<!doctype html>
+<!--
+  Instagram-Post-Vorlage (1080 × 1350 px, 4:5) – Revice Media
+  Texte, Bild und Liste unten austauschen, dann exportieren:
+  "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless=new --hide-scrollbars \
+    --allow-file-access-from-files --window-size=1080,1350 --screenshot=webentwicklung.png webentwicklung.html
+-->
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Instagram – Webentwicklung</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  :root { --navy:#113042; --brand:#3790af; --brand-50:#eef7fa; --mist:#f5f8fa; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  html, body { width:1080px; height:1350px; overflow:hidden; background:#fff; }
+  body { position:relative; font-family:Inter, system-ui, sans-serif; color:var(--navy); -webkit-font-smoothing:antialiased; }
+
+  /* Hintergrund: Raster + großes R wie im Seitenkopf der Webseite */
+  .grid { position:absolute; inset:0; background-image:
+      linear-gradient(rgba(17,48,66,.06) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(17,48,66,.06) 1px, transparent 1px);
+    background-size:56px 56px;
+    -webkit-mask-image:radial-gradient(ellipse 70% 45% at 25% 22%, #000 15%, transparent 75%); }
+  .glow { position:absolute; right:-260px; top:-260px; width:760px; height:760px; border-radius:50%; background:var(--brand-50); filter:blur(60px); }
+  .mark { position:absolute; right:-90px; top:70px; width:520px; opacity:.05; }
+
+  .wrap { position:relative; height:100%; padding:72px 80px 80px; display:flex; flex-direction:column; }
+
+  header { display:flex; align-items:center; justify-content:space-between; }
+  header img { height:46px; }
+  .pill { font-size:20px; font-weight:600; color:var(--navy); border:1.5px solid rgba(17,48,66,.15); border-radius:999px; padding:10px 22px; }
+
+  .eyebrow { margin-top:84px; display:flex; align-items:center; gap:16px; font-size:21px; font-weight:600; letter-spacing:.18em; text-transform:uppercase; color:var(--brand); }
+  .eyebrow::before { content:""; width:40px; height:2px; background:var(--brand); }
+
+  h1 { margin-top:26px; font-family:Poppins, sans-serif; font-weight:600; font-size:78px; line-height:1.06; letter-spacing:-.025em; }
+  h1 span { color:var(--brand); }
+
+  .photo { position:relative; margin-top:52px; height:380px; border-radius:40px; overflow:visible; }
+  .photo .img { position:absolute; inset:0; border-radius:40px; background:url('../../public/code.jpg') 70% 8%/155%; box-shadow:0 30px 60px -20px rgba(17,48,66,.35); }
+  .badge { position:absolute; left:-24px; bottom:-34px; display:flex; align-items:center; gap:18px; background:var(--navy); color:#fff; border-radius:24px; padding:22px 28px; box-shadow:0 20px 40px -10px rgba(17,48,66,.45); }
+  .badge img { height:40px; filter:brightness(0) invert(1); }
+  .badge p { font-family:Poppins, sans-serif; font-weight:500; font-size:23px; line-height:1.25; }
+  .tags { position:absolute; right:28px; top:28px; display:flex; gap:10px; }
+  .tags span { font-size:18px; font-weight:600; color:#fff; background:rgba(17,48,66,.55); backdrop-filter:blur(8px); border:1px solid rgba(255,255,255,.2); border-radius:999px; padding:8px 18px; }
+
+  ul { margin-top:84px; list-style:none; display:grid; grid-template-columns:1fr 1fr; gap:22px 40px; }
+  li { display:flex; align-items:center; gap:16px; font-size:25px; font-weight:500; }
+  li i { flex:none; width:40px; height:40px; border-radius:50%; background:var(--brand-50); display:flex; align-items:center; justify-content:center; }
+  li i svg { width:20px; height:20px; stroke:var(--brand); }
+
+  footer { margin-top:auto; display:flex; align-items:center; justify-content:space-between; background:var(--navy); color:#fff; border-radius:999px; padding:14px 14px 14px 40px; }
+  footer p { font-size:23px; font-weight:500; color:rgba(255,255,255,.8); }
+  footer b { display:inline-flex; align-items:center; gap:12px; background:#fff; color:var(--navy); border-radius:999px; padding:18px 30px; font-size:22px; font-weight:600; }
+  footer b svg { width:22px; height:22px; stroke:var(--navy); }
+</style>
+</head>
+<body>
+  <div class="grid"></div>
+  <div class="glow"></div>
+  <img class="mark" src="../../public/logo-small.svg" alt="">
+
+  <div class="wrap">
+    <header>
+      <img src="../../public/logo.svg" alt="Revice Media">
+      <span class="pill">Leistung 01</span>
+    </header>
+
+    <p class="eyebrow">Webentwicklung</p>
+    <h1>Webseiten, die schnell sind, gut aussehen und <span>verkaufen.</span></h1>
+
+    <div class="photo">
+      <div class="img"></div>
+      <div class="tags"><span>Next.js</span><span>React</span><span>SEO-ready</span></div>
+      <div class="badge">
+        <img src="../../public/logo-small.svg" alt="">
+        <p>Vom OnePager bis<br>zum Kundenportal.</p>
+      </div>
+    </div>
+
+    <ul>
+      <li><i><svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i>Unternehmenswebseiten</li>
+      <li><i><svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i>OnePager &amp; Landingpages</li>
+      <li><i><svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i>Web-Apps &amp; Portale</li>
+      <li><i><svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i>Hosting &amp; Wartung</li>
+    </ul>
+
+    <footer>
+      <p>revice-media.com</p>
+      <b>Projekt anfragen
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </b>
+    </footer>
+  </div>
+</body>
+</html>

@@ -1,0 +1,183 @@
+<!doctype html>
+<!--
+  Instagram-Karussell (5 Slides à 1080 × 1350 px) – Case 2DIE4 Sports – Revice Media
+  Eine Slide wird über den Hash gewählt (#1 … #5). Export aller Slides:
+    for i in 1 2 3 4 5; do "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless=new \
+      --hide-scrollbars --allow-file-access-from-files --virtual-time-budget=5000 --window-size=1080,1350 \
+      --screenshot=$PWD/case-2die4-0$i.png "file://$PWD/case-2die4.html#$i"; done
+-->
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Instagram – Case 2DIE4 Sports</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  :root { --navy:#113042; --brand:#3790af; --brand-50:#eef7fa; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  html, body { width:1080px; height:1350px; overflow:hidden; background:#fff; }
+  body { font-family:Inter, system-ui, sans-serif; -webkit-font-smoothing:antialiased; }
+
+  .slide { display:none; position:relative; width:1080px; height:1350px; overflow:hidden; }
+  .slide.on { display:block; }
+  .dark  { background:var(--navy); color:#fff; --muted:rgba(255,255,255,.65); --line:rgba(255,255,255,.15); }
+  .light { background:#fff; color:var(--navy); --muted:rgba(17,48,66,.6); --line:rgba(17,48,66,.12); }
+
+  /* Hintergrund-Details wie in den Leistungs-Posts */
+  .glow { position:absolute; left:-300px; bottom:-300px; width:900px; height:900px; border-radius:50%; }
+  .dark .glow  { background:radial-gradient(closest-side, rgba(55,144,175,.38), transparent); }
+  .light .glow { background:radial-gradient(closest-side, rgba(55,144,175,.16), transparent); }
+  .mark { position:absolute; right:-170px; top:-60px; width:760px; }
+  .dark .mark  { opacity:.06; filter:brightness(0) invert(1); }
+  .light .mark { opacity:.045; }
+
+  .wrap { position:relative; height:100%; padding:96px; display:flex; flex-direction:column; }
+
+  .eyebrow { display:flex; align-items:center; gap:18px; font-size:22px; font-weight:600; letter-spacing:.2em; text-transform:uppercase; color:var(--brand); }
+  .eyebrow::before { content:""; width:44px; height:2px; background:var(--brand); }
+
+  h1, h2 { font-family:Poppins, sans-serif; font-weight:600; letter-spacing:-.005em; }
+  h1 { font-size:112px; line-height:1.14; }
+  h2 { font-size:72px; line-height:1.18; }
+  h1 span, h2 span { color:var(--brand); }
+  .sub { margin-top:32px; max-width:820px; font-size:30px; line-height:1.5; color:var(--muted); }
+
+  footer { margin-top:auto; padding-top:40px; border-top:1px solid var(--line); display:flex; align-items:center; justify-content:space-between; }
+  footer img { height:44px; }
+  .dark footer img { filter:brightness(0) invert(1); }
+  footer p { font-size:24px; font-weight:500; color:var(--muted); display:flex; align-items:center; gap:12px; }
+  footer svg { width:26px; height:26px; stroke:currentColor; }
+
+  /* Browser-Rahmen */
+  .browser { border-radius:28px; overflow:hidden; background:#fff; box-shadow:0 40px 80px -30px rgba(0,0,0,.45); }
+  .light .browser { box-shadow:0 40px 80px -30px rgba(17,48,66,.35); border:1px solid rgba(17,48,66,.08); }
+  .browser .bar { height:52px; background:#eef1f4; display:flex; align-items:center; gap:10px; padding:0 22px; }
+  .browser .bar i { width:14px; height:14px; border-radius:50%; background:#cfd6dd; }
+  .browser .shot { background-size:cover; background-position:top center; }
+
+  /* Smartphone-Rahmen */
+  .phone { width:400px; height:830px; border-radius:64px; background:#0b1a24; padding:14px; box-shadow:0 50px 90px -30px rgba(0,0,0,.6); }
+  .phone .screen { position:relative; width:100%; height:100%; border-radius:52px; background:#fff url('assets/2die4-mobile.jpg') center 52px/100% auto no-repeat; overflow:hidden; }
+  .phone .screen::before { content:""; position:absolute; top:14px; left:50%; transform:translateX(-50%); width:118px; height:34px; border-radius:20px; background:#0b1a24; }
+
+  .tags { display:flex; flex-wrap:wrap; gap:12px; }
+  .tags span { font-size:22px; font-weight:600; border:1.5px solid var(--line); border-radius:999px; padding:12px 24px; }
+
+  .eyebrow.onphoto { color:#fff; }
+  .eyebrow.onphoto::before { background:#fff; }
+
+  ol.steps { list-style:none; margin-top:72px; border-top:1px solid var(--line); }
+  ol.steps li { display:flex; gap:36px; align-items:baseline; padding:26px 0; border-bottom:1px solid var(--line); }
+  ol.steps b { font-family:Poppins, sans-serif; font-weight:600; font-size:24px; color:var(--brand); width:44px; flex:none; }
+  ol.steps strong { display:block; font-family:Poppins, sans-serif; font-weight:600; font-size:36px; }
+  ol.steps p { margin-top:6px; font-size:24px; color:var(--muted); }
+
+  ul.list { list-style:none; display:grid; gap:22px; }
+  ul.list li { display:flex; align-items:center; gap:18px; font-size:30px; font-weight:500; }
+  ul.list li b { font-family:Poppins, sans-serif; font-weight:600; font-size:22px; color:var(--brand); width:44px; }
+  .eyebrow.ink { color:var(--navy); }
+  .eyebrow.ink::before { background:var(--navy); }
+</style>
+</head>
+<body>
+
+<!-- 1 · Cover (hell) -->
+<section class="slide light">
+  <!-- Actionfoto aus dem Shop-Hero (Bildausschnitt aus 01.jpg ohne Shop-Kopf), vollflächig -->
+  <div style="position:absolute; inset:0; background:url('../../public/cases/2die4-sports/01.jpg') -230px -400px / 1944px 1740px no-repeat; filter:grayscale(.25) contrast(1.05)"></div>
+  <div style="position:absolute; inset:0; background:linear-gradient(180deg, rgba(255,255,255,.97) 0%, rgba(255,255,255,.93) 7%, rgba(255,255,255,.8) 12%, rgba(255,255,255,.58) 17%, rgba(255,255,255,.34) 22%, rgba(255,255,255,.15) 27%, rgba(255,255,255,.04) 32%, rgba(255,255,255,0) 36%, rgba(255,255,255,.92) 52%, #fff 62%)"></div>
+  <!-- gleiches Licht unten links wie in den Leistungs-Posts (webentwicklung-2) -->
+  <div class="glow"></div>
+  <div class="wrap">
+    <p class="eyebrow">Case · Onlineshop</p>
+    <h1 style="margin-top:auto">2DIE4<br><span>Sports.</span></h1>
+    <p class="sub" style="margin-top:40px">Individueller Onlineshop für den Paintball- &amp; Airsoft-Spezialisten aus Westerburg.</p>
+    <footer style="margin-top:120px">
+      <img src="../../public/logo.svg" alt="Revice Media">
+      <p>Wischen <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></p>
+    </footer>
+  </div>
+</section>
+
+<!-- 2 · Ausgangslage -->
+<section class="slide light">
+  <div class="glow"></div>
+  <img class="mark" src="../../public/logo-small.svg" alt="">
+  <div class="wrap">
+    <p class="eyebrow">Die Aufgabe</p>
+    <h2 style="margin-top:auto">Vom Laden in Westerburg<br><span>direkt ins Netz.</span></h2>
+    <p class="sub">2DIE4 Sports ist Spezialist für Paintball (Tournament &amp; MagFed) und Airsoft. Der neue Onlineshop sollte sich anfühlen wie die Szene: laut, schnell und übersichtlich.</p>
+    <div class="tags" style="margin-top:56px">
+      <span>Shop-Entwicklung</span><span>Webdesign</span><span>Individuelle Funktionen</span><span>Shopify</span>
+    </div>
+    <footer style="margin-top:120px">
+      <img src="../../public/logo.svg" alt="Revice Media">
+      <p>02 / 05</p>
+    </footer>
+  </div>
+</section>
+
+<!-- 3 · Eigene Sections -->
+<section class="slide dark">
+  <div class="glow"></div>
+  <img class="mark" src="../../public/logo-small.svg" alt="">
+  <div class="wrap">
+    <p class="eyebrow">Shop-Entwicklung</p>
+    <h2 style="margin-top:40px">Gebaut für<br><span>die Szene.</span></h2>
+    <p class="sub" style="font-size:27px; margin-top:28px">Von uns entwickelt – mit eigenem Look und Funktionen, die genau zu 2DIE4 passen.</p>
+    <ol class="steps" style="margin-top:48px">
+      <li><b>01</b><div><strong>Eigener Look</strong><p>Schwarz, Rot und kräftige Typo: Der Shop trägt die Marke.</p></div></li>
+      <li><b>02</b><div><strong>Eigene Produkt-Slider</strong><p>Neuheiten und Sparpakete direkt auf der Startseite.</p></div></li>
+      <li><b>03</b><div><strong>Shop the Look</strong><p>Ausrüstung im Spielfeld-Foto anklicken und direkt kaufen.</p></div></li>
+      <li><b>04</b><div><strong>Events &amp; Bewertungen</strong><p>Filterbarer Spieltag-Kalender und Google-Stimmen im Shop.</p></div></li>
+    </ol>
+    <footer>
+      <img src="../../public/logo.svg" alt="Revice Media">
+      <p>03 / 05</p>
+    </footer>
+  </div>
+</section>
+
+<!-- 4 · Mobile -->
+<section class="slide light">
+  <div class="glow"></div>
+  <img class="mark" src="../../public/logo-small.svg" alt="">
+  <div class="wrap">
+    <div style="display:flex; gap:56px; align-items:center; margin:auto 0">
+      <div style="flex:1">
+        <p class="eyebrow">Mobile first</p>
+        <h2 style="margin-top:40px; font-size:64px">Gemacht für <span>unterwegs.</span></h2>
+        <p class="sub" style="font-size:28px">Ob am Rechner oder am Smartphone: Der Shop funktioniert auf jedem Gerät.</p>
+      </div>
+      <div class="phone"><div class="screen"></div></div>
+    </div>
+    <footer>
+      <img src="../../public/logo.svg" alt="Revice Media">
+      <p>04 / 05</p>
+    </footer>
+  </div>
+</section>
+
+<!-- 5 · CTA -->
+<section class="slide dark">
+  <div class="glow"></div>
+  <img class="mark" src="../../public/logo-small.svg" alt="">
+  <div class="wrap">
+    <p class="eyebrow">Dein Projekt</p>
+    <h1 style="margin-top:auto">Dein Shop<br><span>als Nächstes?</span></h1>
+    <p class="sub">Erzähl uns von deiner Idee – wir beraten dich gern.</p>
+    <p style="margin-top:56px"><span style="display:inline-flex; align-items:center; gap:14px; background:#fff; color:var(--navy); border-radius:999px; padding:24px 40px; font-size:28px; font-weight:600">Projekt anfragen
+      <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></p>
+    <footer style="margin-top:120px">
+      <img src="../../public/logo.svg" alt="Revice Media">
+      <p>revice-media.com</p>
+    </footer>
+  </div>
+</section>
+
+<script>
+  const n = parseInt(location.hash.slice(1), 10) || 1;
+  document.querySelectorAll(".slide")[n - 1].classList.add("on");
+</script>
+</body>
+</html>
