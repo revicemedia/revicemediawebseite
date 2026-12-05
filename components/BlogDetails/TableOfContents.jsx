@@ -67,7 +67,7 @@ export default function TableOfContents({ items }) {
         })}
       </ol>
       <a
-        href="/#blog"
+        href="/blog"
         className="mt-8 inline-flex items-center gap-2 text-sm font-semibold text-navy/60 hover:text-navy"
       >
         <ArrowLeftIcon className="h-4 w-4" /> Alle Beiträge

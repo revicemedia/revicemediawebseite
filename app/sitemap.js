@@ -1,6 +1,7 @@
 import { brand } from "@/brandConfig";
 import { services } from "@/components/data/services";
 import { cases } from "@/components/data/cases";
+import { posts } from "@/components/data/blog";
 
 export default function sitemap() {
   const base = brand.site.url;
@@ -19,8 +20,8 @@ export default function sitemap() {
     page("/cases", 0.8),
     ...cases.map((c) => page(`/cases/${c.slug}`, 0.6)),
     page("/wir-sind-revice", 0.6),
-    page("/blog/warum-ki-bilder-kunden-abschrecken", 0.5),
-    page("/blog/warum-sind-webseiten-so-wichtig", 0.5),
+    page("/blog", 0.6),
+    ...posts.map((p) => page(p.href, 0.5)),
     page("/impressum", 0.2),
   ];
 }

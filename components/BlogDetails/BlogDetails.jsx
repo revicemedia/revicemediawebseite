@@ -38,7 +38,7 @@ export default function BlogDetails({ data }) {
         eyebrow="Blog"
         headline={data.headline}
         tags={data.categories}
-        breadcrumb={[{ name: "Blog", href: "/#blog" }, { name: data.headline }]}
+        breadcrumb={[{ name: "Blog", href: "/blog" }, { name: data.headline }]}
       >
         <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4 text-sm text-navy/60">
           <div className="flex items-center gap-3">
